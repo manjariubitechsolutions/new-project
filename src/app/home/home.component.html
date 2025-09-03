@@ -1,0 +1,90 @@
+
+
+<div class="container mt-4">
+  <h3>Task Manager</h3>
+
+  
+  <div class="input-group mb-3">
+    
+    <input type="text" [(ngModel)]="newTask" class="form-control" placeholder="Enter Your Task">
+
+    <button class="btn btn-outline-success" (click)="addTask()">Add Task</button>
+  </div>
+
+ 
+  <table class="table  table-stripped">
+
+    <thead>
+
+      <tr>
+        <th>ID</th>
+        <th>Task</th>
+        <th>Assigned Person</th>
+     <th>Designation</th>
+        <th>Status</th>
+        <th>Assigned Date</th>
+        <th>Completed Date</th>
+      </tr>
+
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let task of tasks">
+        <td>{{task.id}}</td>
+        <td>{{task.task}}</td>
+
+        
+<!--person-drop-->
+
+        <td>
+
+          <select *ngIf="task.status === 'unassigned'" class="form-select"
+                  (change)="assignTaskFromEvent(task, $event)">
+            <option value="">-- Assign Person --</option>
+            <option *ngFor="let u of users" [value]="u.id">{{u.assigned_person}}</option>
+          </select>
+
+          <span *ngIf="task.status !== 'unassigned'">{{task.assigned_person || '-'}}</span>
+        </td>
+
+        <!--designation-->
+
+        <!-- <option *ngFor="let u of users" [value]="u.id">
+  {{u.assigned_person}} ({{u.designation}})
+</option> -->
+
+<!-- 
+<td>
+    {{ getUserById(task.assigned_person)?.designation || '-' }}
+  </td> -->
+      
+
+
+        <!--status-drop-->
+
+     
+        <td>
+          <select class="form-select"
+                  [ngModel]="task.status"
+                  (ngModelChange)="changeStatus(task, $event)">
+            <option value="unassigned">Unassigned</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+          </select>
+        </td>
+
+
+        
+
+
+        <td>{{task.assigned_date || '-'}}</td>
+        <td>{{task.completed_date || '-'}}</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+</div>
+
+
